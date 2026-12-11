@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132b49"><title>WL Tracker — Harian & All Target</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1422;--panel:#151f31;--panel2:#1b293d;--line:#2a3a50;--ink:#f4f7fb;--muted:#9aa9bc;--navy:#213a5b;--green:#16865f;--blue:#2868ad;--gold:#a96b17;--red:#d95d68;--white:#fff}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b2b43 0%,#0d1828 48%,#091321 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:calc(25px + env(safe-area-inset-top)) 14px calc(35px + env(safe-area-inset-bottom))}.app{max-width:560px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 3px 22px}.eyebrow{font-size:10px;font-weight:850;letter-spacing:2.3px;color:#9aabc1}.head h1{font-size:29px;line-height:1.1;margin:7px 0 0;color:#f6f8fc;letter-spacing:-.7px}.date{font-size:11px;font-weight:800;color:#cbd8e8;background:#20314a;border:1px solid #344861;padding:9px 12px;border-radius:30px;white-space:nowrap}.panel{background:linear-gradient(145deg,#172337,#141f30);border:1px solid #2b3b51;border-radius:25px;padding:20px;margin:13px 0;box-shadow:0 12px 28px #0003,inset 0 1px #ffffff08}.section{font-size:14px;font-weight:900;letter-spacing:.25px;margin:24px 3px 10px;color:#f0f4fa}.label{font-size:12px;font-weight:850;letter-spacing:1px;color:#a7b4c7}.hero{background:linear-gradient(145deg,#172337,#141f30);color:#fff;border:1px solid #304158;padding:23px 21px 20px}.hero .label,.hero .sub{color:#aebbd0}.total{display:flex;align-items:baseline;gap:8px;margin:13px 0 16px}.total strong{font-size:55px;line-height:1;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}.total span{font-size:17px;color:#b5c2d3}.pct{margin-left:auto;font-size:18px;font-weight:900;color:#55d5a7}.track{height:11px;border-radius:20px;background:#29394e;overflow:hidden}.hero .track{background:#2b3b50}.fill{height:100%;width:0;background:linear-gradient(90deg,#20ad7b,#62e0b2);border-radius:20px;transition:width .25s}.sub{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#1b293d;border:1px solid #304158;border-radius:17px;padding:14px}.stat small{display:block;color:#9eacc0;font-size:10px;font-weight:850;letter-spacing:.8px;margin-bottom:4px}.stat b{font-size:27px;font-variant-numeric:tabular-nums;color:#f4f7fb}.stat.remaining{background:#30232e;border-color:#65404b}.stat.remaining b{color:#ff8791}.cat{margin:17px 0}.catrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px}.catrow b{font-weight:800}.catrow span:last-child{font-variant-numeric:tabular-nums;color:#c5d0df;font-size:13px}.mini{height:9px;background:#2a394d;border-radius:20px;overflow:hidden}.mini>div{height:100%;border-radius:20px;transition:width .25s}.buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.add{border:0;border-radius:23px;padding:15px 4px;color:white;font-weight:900;cursor:pointer;min-height:126px;box-shadow:inset 0 1px #ffffff38,0 7px 14px #0002;touch-action:manipulation;transition:transform .12s,filter .12s}.add:active{transform:scale(.96);filter:brightness(1.1)}.add:disabled{opacity:.35;cursor:not-allowed}.add b{display:block;font-size:34px;margin-bottom:5px;font-variant-numeric:tabular-nums}.add small{font-size:11px;letter-spacing:.35px}.chat{background:linear-gradient(145deg,#16865f,#117451)}.wacall{background:linear-gradient(145deg,#2c76bf,#245b9a)}.call{background:linear-gradient(145deg,#b77920,#965d16)}.actions{display:flex;gap:10px;margin-top:22px}.action{flex:1;border:1px solid #40536b;background:#202e42;color:#d5dfeb;padding:13px 8px;border-radius:17px;font-size:12px;font-weight:850;min-height:50px}.action:disabled{opacity:.4}.action.danger{color:#ffb3b8;border-color:#70444d;background:#2d2531}.toast{min-height:18px;text-align:center;color:#5fe0ae;font-size:11px;margin-top:10px}.note{font-size:11px;color:#91a2b8;line-height:1.55;margin:12px 4px}.complete{display:none;background:#173b32;color:#80e4b9;border:1px solid #286a55;padding:13px;border-radius:14px;font-size:12px;font-weight:850;margin-top:12px}.target-row{cursor:pointer;border-bottom:1px solid #2b3b50;color:#e9eef6}.target-row td{padding:11px 6px}.target-row.active{background:#203954;font-weight:900;outline:2px solid #4386c8;outline-offset:-2px}.target-row.done{background:#17382f}.target-row button{border:0;background:transparent;color:inherit;font:inherit;font-weight:800;padding:0}.target-row td:last-child{color:#69d8aa}.foot{text-align:center;color:#72849c;font-size:10px;letter-spacing:1px;margin:24px 0 0}
+@media(max-width:390px){body{padding-left:10px;padding-right:10px}.panel{padding:16px;border-radius:21px}.head h1{font-size:26px}.total strong{font-size:48px}.add{min-height:112px;border-radius:19px}.add b{font-size:29px}.add small{font-size:9px}.section{font-size:13px}}
+</style></head>
+<body><main class="app">
+<header class="head"><div><div class="eyebrow">DAILY PERFORMANCE MONITOR</div><h1>WL Tracker</h1></div><div class="date" id="today">Hari ini</div></header>
+<div class="section">TARGET ALL · 1.500 WL</div>
+<section class="panel hero"><div class="label">TOTAL PROGRES KESELURUHAN</div><div class="total"><strong id="allDone">14</strong><span>/ 1.500 WL</span><div class="pct" id="allPct">0,9%</div></div><div class="track"><div class="fill" id="allBar"></div></div><div class="sub"><span id="allRemaining">Sisa target: 1.486 WL</span><span id="allStatus">Sedang berjalan</span></div></section>
+<section class="panel"><div class="stats"><div class="stat"><small>TOTAL TARGET</small><b>1.500</b></div><div class="stat remaining"><small>SISA TARGET ALL</small><b id="remainingBig">1.486</b></div></div><div class="sub"><span>Sudah selesai sebelum tracker: 14 WL</span><span id="allPercentLabel">0,9% tercapai</span></div></section>
+<div class="section">MONITORING HARIAN · TARGET 222 WL</div>
+<section class="panel"><div class="label">PROGRES HARI INI</div><div class="total"><strong id="dayDone">0</strong><span>/ 222 WL</span><div class="pct" id="dayPct" style="color:#16875b">0%</div></div><div class="track"><div class="fill" id="dayBar"></div></div><div class="sub"><span id="dayRemaining">Sisa target harian: 222 WL</span><span id="dayStatus">Belum mulai</span></div>
+<div class="cat"><div class="catrow"><b>WA Chat · target 111</b><span id="chatText">0 / 111</span></div><div class="mini"><div id="chatBar" style="background:#16a36a;width:0%"></div></div></div>
+<div class="cat"><div class="catrow"><b>Call · target 67</b><span id="callText">0 / 67</span></div><div class="mini"><div id="callBar" style="background:#2582ce;width:0%"></div></div></div>
+<div class="cat"><div class="catrow"><b>WA Call · target 44</b><span id="wacallText">0 / 44</span></div><div class="mini"><div id="wacallBar" style="background:#d18b20;width:0%"></div></div></div>
+</section>
+
+<div class="section">MONITORING TARGET PER HARI · 11–18 DESEMBER 2026</div>
+<section class="panel">
+  <div class="sub" style="margin:0 0 10px"><span>Pilih tanggal untuk mencatat WL</span><span id="periodSummary">0 / 1.486 WL</span></div>
+  <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;min-width:480px;font-size:11px;text-align:center">
+      <thead><tr style="background:#203b5d;color:white">
+        <th style="padding:9px 5px;border-radius:8px 0 0 8px">Tanggal</th><th>Target</th><th>Selesai</th><th>Sisa</th><th style="border-radius:0 8px 8px 0">Progres</th>
+      </tr></thead>
+      <tbody id="targetRows"></tbody>
+    </table>
+  </div>
+  <div class="note" style="margin:10px 2px 0">Ketuk salah satu tanggal untuk memilih hari pencatatan. Semua WL yang dicatat akan otomatis masuk ke progres target keseluruhan 1.500.</div>
+</section>
+<div class="section">TAP SETIAP SELESAI 1 WL</div>
+<section class="panel"><div class="buttons">
+<button class="add chat" id="addChat"><b id="chatCount">0</b><small>+ WA CHAT</small></button>
+<button class="add call" id="addCall"><b id="callCount">0</b><small>+ CALL</small></button>
+<button class="add wacall" id="addWaCall"><b id="wacallCount">0</b><small>+ WA CALL</small></button>
+</div><div class="complete" id="complete">Target harian 222 WL tercapai. Mantap!</div><div class="toast" id="toast" aria-live="polite"></div><div class="actions"><button class="action" id="undo">↶ Batalkan input terakhir</button><button class="action danger" id="resetDay">Reset monitoring harian</button></div></section>
+<p class="note">Setiap tap menambah progres harian sekaligus progres keseluruhan 1.500 WL. “Reset monitoring harian” hanya mengosongkan hitungan hari ini; progres keseluruhan tidak akan berkurang. Data tersimpan otomatis di browser HP ini.</p>
+<div class="foot">WL DAILY TRACKER · HARIAN + TARGET ALL</div>
+</main>
+<script>
+const ALL_TARGET=1500,BASE_DONE=14;
+const DAYS=[
+ {date:'2026-12-11',label:'11 Des 2026',chat:111,call:67,wacall:44,target:222},
+ {date:'2026-12-12',label:'12 Des 2026',chat:111,call:67,wacall:44,target:222},
+ {date:'2026-12-13',label:'13 Des 2026',chat:111,call:67,wacall:44,target:222},
+ {date:'2026-12-14',label:'14 Des 2026',chat:111,call:67,wacall:44,target:222},
+ {date:'2026-12-15',label:'15 Des 2026',chat:111,call:67,wacall:44,target:222},
+ {date:'2026-12-16',label:'16 Des 2026',chat:111,call:67,wacall:44,target:222},
+ {date:'2026-12-17',label:'17 Des 2026',chat:77,call:46,wacall:31,target:154},
+ {date:'2026-12-18',label:'18 Des 2026',chat:0,call:0,wacall:0,target:0}
+];
+const fmt=n=>Math.max(0,n).toLocaleString('id-ID');
+const todayKey=new Date().toLocaleDateString('en-CA');
+const defaultDate=DAYS.some(x=>x.date===todayKey)?todayKey:DAYS[0].date;
+let state={selectedDate:defaultDate,days:{},history:[]};
+DAYS.forEach(x=>state.days[x.date]={chat:0,call:0,wacall:0});
+try{
+ const saved=JSON.parse(localStorage.getItem('wl-tracker-monitor-v3'));
+ if(saved&&saved.days){state={...state,...saved,days:{...state.days,...saved.days},history:Array.isArray(saved.history)?saved.history:[]};}
+}catch(e){}
+if(!DAYS.some(x=>x.date===state.selectedDate))state.selectedDate=defaultDate;
+const $=id=>document.getElementById(id);
+const getDay=key=>state.days[key]||(state.days[key]={chat:0,call:0,wacall:0});
+const dayTotal=key=>{const d=getDay(key);return d.chat+d.call+d.wacall;};
+const allAdded=()=>DAYS.reduce((s,x)=>s+dayTotal(x.date),0);
+function save(){try{localStorage.setItem('wl-tracker-monitor-v3',JSON.stringify(state));}catch(e){}}
+function render(){
+ const d=getDay(state.selectedDate),plan=DAYS.find(x=>x.date===state.selectedDate),done=dayTotal(state.selectedDate);
+ const allDone=Math.min(ALL_TARGET,BASE_DONE+allAdded()),remaining=Math.max(0,ALL_TARGET-allDone);
+ const allPct=allDone/ALL_TARGET*100,dayPct=plan.target?done/plan.target*100:0;
+ $('today').textContent=plan.label;
+ $('allDone').textContent=fmt(allDone);$('allPct').textContent=allPct.toLocaleString('id-ID',{maximumFractionDigits:1})+'%';$('allBar').style.width=Math.min(100,allPct)+'%';$('allRemaining').textContent='Sisa target: '+fmt(remaining)+' WL';$('remainingBig').textContent=fmt(remaining);$('allPercentLabel').textContent=allPct.toLocaleString('id-ID',{maximumFractionDigits:1})+'% tercapai';$('allStatus').textContent=remaining===0?'Target selesai':'Sedang berjalan';
+ $('dayDone').textContent=fmt(done);$('dayPct').textContent=Math.round(dayPct)+'%';$('dayBar').style.width=Math.min(100,dayPct)+'%';$('dayRemaining').textContent='Sisa target harian: '+fmt(Math.max(0,plan.target-done))+' WL';$('dayStatus').textContent=plan.target===0?'Tidak ada target':done===0?'Belum mulai':done>=plan.target?'Target tercapai':'Sedang berjalan';
+ for(const k of ['chat','call','wacall']){
+   const target=plan[k],label=k==='wacall'?'wacall':k;
+   $(label+'Text').textContent=fmt(d[k])+' / '+fmt(target);
+   $(label+'Bar').style.width=(target?Math.min(100,d[k]/target*100):0)+'%';
+   $(label+'Count').textContent=d[k];
+   $('add'+(k==='chat'?'Chat':k==='call'?'Call':'WaCall')).disabled=target===0||d[k]>=target||done>=plan.target||remaining===0;
+ }
+ $('complete').style.display=plan.target>0&&done>=plan.target?'block':'none';
+ $('undo').disabled=!state.history.length;
+ const periodDone=allAdded(),periodTarget=DAYS.reduce((s,x)=>s+x.target,0);
+ $('periodSummary').textContent=fmt(periodDone)+' / '+fmt(periodTarget)+' WL';
+ $('targetRows').innerHTML=DAYS.map(x=>{
+   const n=dayTotal(x.date),left=Math.max(0,x.target-n),pct=x.target?Math.min(100,n/x.target*100):0;
+   const active=x.date===state.selectedDate;
+   return `<tr class="target-row ${active?'active':''} ${x.target&&n>=x.target?'done':''}" data-date="${x.date}">
+    <td><button type="button">${x.label}${active?' ●':''}</button></td>
+    <td>${fmt(x.target)}</td><td>${fmt(n)}</td><td>${fmt(left)}</td>
+    <td><div style="font-weight:800">${Math.round(pct)}%</div><div style="height:5px;background:#2a394d;border-radius:8px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${pct}%;background:#32c18c"></div></div></td>
+   </tr>`;
+ }).join('');
+ document.querySelectorAll('.target-row').forEach(row=>row.addEventListener('click',()=>{state.selectedDate=row.dataset.date;$('toast').textContent='Tanggal '+DAYS.find(x=>x.date===state.selectedDate).label+' dipilih.';render();}));
+ save();
+}
+function add(k){
+ const plan=DAYS.find(x=>x.date===state.selectedDate),d=getDay(state.selectedDate),done=dayTotal(state.selectedDate),allDone=BASE_DONE+allAdded();
+ if(!plan||!plan.target||d[k]>=plan[k]||done>=plan.target||allDone>=ALL_TARGET)return;
+ d[k]++;state.history.push({date:state.selectedDate,key:k});
+ $('toast').textContent='1 WL ditambahkan ke monitoring harian dan target keseluruhan.';
+ render();
+}
+$('addChat').onclick=()=>add('chat');$('addCall').onclick=()=>add('call');$('addWaCall').onclick=()=>add('wacall');
+$('undo').onclick=()=>{
+ const last=state.history.pop();
+ if(last){const d=getDay(last.date);if(d[last.key]>0)d[last.key]--;$('toast').textContent='Input terakhir dibatalkan.';}
+ render();
+};
+$('resetDay').onclick=()=>{
+ const plan=DAYS.find(x=>x.date===state.selectedDate);
+ if(confirm('Reset monitoring '+plan.label+'? Progres hari lain dan target keseluruhan tetap tersimpan.')){
+   const d=getDay(state.selectedDate);d.chat=0;d.call=0;d.wacall=0;
+   state.history=state.history.filter(x=>x.date!==state.selectedDate);
+   $('toast').textContent='Monitoring '+plan.label+' direset.';
+   render();
+ }
+};
+render();
+</script></body></html>
